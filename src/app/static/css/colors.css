@@ -1,0 +1,29 @@
+:root {
+    /* Carbon White */
+    --color-bg: #ffffff;
+    --color-surface: #f4f4f4;
+    --color-text: #161616;
+    --color-muted: #525252;
+    --color-border: #c6c6c6;
+
+    --color-primary: #0f62fe;
+    --color-primary-hover: #0050e6;
+    --color-link: #0f62fe;
+    --color-link-hover: #0043ce;
+    --color-danger: #da1e28;
+}
+
+body[data-theme="dark"] {
+    /* Carbon Gray 100 */
+    --color-bg: #161616;
+    --color-surface: #262626;
+    --color-text: #f4f4f4;
+    --color-muted: #c6c6c6;
+    --color-border: #525252;
+
+    --color-primary: #0f62fe;
+    --color-primary-hover: #0050e6;
+    --color-link: #78a9ff;
+    --color-link-hover: #a6c8ff;
+    --color-danger: #ff8389;
+}
