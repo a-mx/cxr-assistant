@@ -32,6 +32,7 @@ class AnalyzeForm(FlaskForm):
         validators=[
             DataRequired(message="Please select a patient."),
         ],
+        render_kw={"class": "searchable-select"},
     )
 
     lateral_image = FileField(

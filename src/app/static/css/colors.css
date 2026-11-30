@@ -1,5 +1,4 @@
 :root {
-    /* Carbon White */
     --color-bg: #ffffff;
     --color-surface: #f4f4f4;
     --color-text: #161616;
@@ -14,7 +13,6 @@
 }
 
 body[data-theme="dark"] {
-    /* Carbon Gray 100 */
     --color-bg: #161616;
     --color-surface: #262626;
     --color-text: #f4f4f4;

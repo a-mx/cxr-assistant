@@ -11,6 +11,16 @@
     padding: 0;
 }
 
+.center-form {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.center-form .ts-wrapper {
+    width: 100%;
+}
+
 input,
 textarea {
     width: 100%;

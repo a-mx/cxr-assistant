@@ -16,5 +16,5 @@ class RadiologistRequestForm(FlaskForm):
 
 
 class PreferencesForm(FlaskForm):
-    dark_mode = BooleanField("Enable dark mode")
+    dark_mode = BooleanField("Dark mode")
     submit = SubmitField("Save preferences")

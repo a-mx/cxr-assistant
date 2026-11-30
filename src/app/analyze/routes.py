@@ -112,7 +112,7 @@ def submit():
         (
             patient.id,
             f"{patient.name} {patient.surname} "
-            f"(****{patient.pesel[-4:]})",
+            f"({patient.pesel})",
         )
         for patient in patients
     ]
