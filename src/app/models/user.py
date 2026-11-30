@@ -50,6 +50,12 @@ class User(UserMixin, db.Model):
         nullable=False,
     )
 
+    dark_mode = db.Column(
+        db.Boolean,
+        default=False,
+        nullable=False,
+    )
+
     created_at = db.Column(
         db.DateTime,
         default=lambda: datetime.now(timezone.utc),

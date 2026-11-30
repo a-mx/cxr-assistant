@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import SubmitField, SelectField
+from wtforms import BooleanField, SubmitField, SelectField
 from wtforms.validators import (
     DataRequired,
 )
@@ -13,3 +13,8 @@ class RadiologistRequestForm(FlaskForm):
     )
 
     submit = SubmitField("Request radiologist role")
+
+
+class PreferencesForm(FlaskForm):
+    dark_mode = BooleanField("Enable dark mode")
+    submit = SubmitField("Save preferences")

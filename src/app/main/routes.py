@@ -9,7 +9,7 @@ from flask import (
 from flask_login import current_user, login_required
 
 from src.app.extensions import db
-from src.app.main.forms import RadiologistRequestForm
+from src.app.main.forms import PreferencesForm, RadiologistRequestForm
 from src.app.models import AuditLog, RoleRequest, Facility
 main_bp = Blueprint('main', __name__)
 
@@ -17,6 +17,23 @@ main_bp = Blueprint('main', __name__)
 @main_bp.route('/index')
 def index():
     return render_template('main/index.html')
+
+
+@main_bp.route("/preferences", methods=["GET", "POST"])
+@login_required
+def preferences():
+    form = PreferencesForm()
+
+    if form.validate_on_submit():
+        current_user.dark_mode = form.dark_mode.data
+        db.session.commit()
+        flash("Preferences saved.", "success")
+        return redirect(url_for("main.preferences"))
+
+    if request.method == "GET":
+        form.dark_mode.data = current_user.dark_mode
+
+    return render_template("main/preferences.html", form=form)
 
 
 @main_bp.route("/request-radiologist", methods=["GET", "POST"])
@@ -65,3 +82,4 @@ def request_radiologist():
         form=form,
         pending_request=pending_request,
     )
+

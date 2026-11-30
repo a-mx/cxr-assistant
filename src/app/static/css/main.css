@@ -4,9 +4,20 @@
     --color-text: #20252b;
     --color-muted: #68717d;
     --color-border: #d8dde3;
-    --color-primary: #2563eb;
-    --color-primary-hover: #1d4ed8;
+    --color-primary: #0a1734;
+    --color-primary-hover: #000000;
     --color-danger: #dc2626;
+}
+
+body[data-theme="dark"] {
+    --color-bg: #121722;
+    --color-surface: #1c2532;
+    --color-text: #ffffff;
+    --color-muted: #adb8c5;
+    --color-border: #394555;
+    --color-primary: #e7dbdb;
+    --color-primary-hover: #ffffff;
+    --color-danger: #ff7070;
 }
 
 * {
@@ -201,6 +212,10 @@ td {
 
 th {
     background: #e9edf2;
+}
+
+body[data-theme="dark"] th {
+    background: #273242;
 }
 
 @media (max-width: 600px) {

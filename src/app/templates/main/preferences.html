@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Preferences</h1>
+
+<form method="post">
+    {{ form.hidden_tag() }}
+    <p class="checkbox-field">
+        {{ form.dark_mode.label }}
+        {{ form.dark_mode() }}  
+    </p>
+    {% for error in form.dark_mode.errors %}
+        <span style="color: red;">[{{ error }}]</span>
+    {% endfor %}
+    {{ form.submit() }}
+</form>
+{% endblock %}
