@@ -80,3 +80,81 @@
 .bounding-box-controls {
     margin-top: 12px;
 }
+
+.zoomable-image {
+    cursor: zoom-in;
+}
+
+.image-zoom-dialog {
+    flex-direction: column;
+    width: min(92vw, 760px);
+    height: min(90vh, 920px);
+    max-width: 760px;
+    max-height: 90vh;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.image-zoom-dialog[open] {
+    display: flex;
+}
+
+.image-zoom-dialog::backdrop {
+    background: rgb(0 0 0 / 75%);
+}
+
+.image-zoom-header,
+.image-zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.image-zoom-header {
+    justify-content: space-between;
+}
+
+.image-zoom-header h2 {
+    margin: 0;
+}
+
+.image-zoom-controls {
+    margin: 12px 0;
+}
+
+.image-zoom-controls input[type="range"] {
+    width: min(35vw, 240px);
+}
+
+.image-zoom-viewport {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    overscroll-behavior: contain;
+}
+
+.image-zoom-viewport.dragging {
+    cursor: grabbing;
+}
+
+.image-zoom-viewport img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    will-change: transform;
+    pointer-events: none;  
+    -webkit-user-drag: none;
+    user-select: none;
+}

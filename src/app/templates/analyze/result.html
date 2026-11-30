@@ -2,8 +2,6 @@
 
 {% block content %}
 <h1>Analysis Result</h1>
-
-<p><strong>Image:</strong> {{ analysis.image_filename }}</p>
 <p><strong>Date:</strong> {{ analysis.created_at.strftime("%Y-%m-%d %H:%M UTC") }}</p>
 {% if analysis.user_prompt %}
     <h2>Your question</h2>
@@ -35,6 +33,10 @@
             <img
                 src="{{ url_for('analyze.get_image', analysis_id=analysis.id) }}"
                 alt="Frontal chest X-ray"
+                class="zoomable-image"
+                tabindex="0"
+                role="button"
+                aria-label="Open frontal image zoom viewer"
             >
 
             {% for box in analysis.bounding_boxes if box.view == "frontal" %}
@@ -61,6 +63,10 @@
             <img
                 src="{{ url_for('analyze.get_image', analysis_id=analysis.id, view='lateral') }}"
                 alt="Lateral chest X-ray"
+                class="zoomable-image"
+                tabindex="0"
+                role="button"
+                aria-label="Open lateral image zoom viewer"
             >
 
             {% for box in analysis.bounding_boxes if box.view == "lateral" %}
@@ -99,6 +105,34 @@
 <p><a href="{{ url_for('analyze.edit_result', analysis_id=analysis.id) }}">Edit report</a></p>
 <p><a href="{{ url_for('analyze.result_history', analysis_id=analysis.id) }}">View revisions</a></p>
 <p><a href="{{ url_for('analyze.export', analysis_id=analysis.id) }}">Export report</a></p>
+
+<dialog id="image-zoom-dialog" class="image-zoom-dialog" aria-labelledby="image-zoom-title">
+    <div class="image-zoom-header">
+        <h2 id="image-zoom-title">Image viewer</h2>
+        <button type="button" id="image-zoom-close" aria-label="Close image viewer">Close</button>
+    </div>
+
+    <div class="image-zoom-controls">
+        <button type="button" id="image-zoom-out" aria-label="Zoom out">−</button>
+        <input
+            type="range"
+            id="image-zoom-level"
+            min="1"
+            max="5"
+            step="0.25"
+            value="1"
+            aria-label="Image zoom level"
+        >
+        <output id="image-zoom-value" for="image-zoom-level">100%</output>
+        <button type="button" id="image-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="image-zoom-reset">Reset</button>
+    </div>
+
+    <div id="image-zoom-viewport" class="image-zoom-viewport">
+        <img id="image-zoom-target" alt="">
+    </div>
+</dialog>
+
 
 <script src="{{ url_for('static', filename='js/result.js') }}"></script>
 {% endblock %}
