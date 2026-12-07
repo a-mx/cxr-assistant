@@ -29,7 +29,7 @@ class Generator:
         image,
         lateral_image=None,
         retrieved_context="",
-        max_new_tokens=2000,
+        max_new_tokens=3000,
     ):
         image = Image.open(image).convert("RGB")
 

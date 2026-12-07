@@ -13,8 +13,7 @@ class Config:
     ARGON2_PARALLELISM=4
     ARGON2_HASH_LEN=32
     ARGON2_SALT_LEN=16
-
-    EXAMPLE_PASSWORD_HASH = os.getenv("EXAMPLE_PASSWORD_HASH")
+    EXAMPLE_PASSWORD_HASH = "$argon2id$v=19$m=65536,t=4,p=4$O6eU0vo/R4jx3puz9n4PoQ$8dVfA6iA4xl1vl6ulw3R7z60nwRdqIDOk6vnZG7qmiE"
 
     ROOT_DIR = Path(__file__).resolve().parents[2]
 

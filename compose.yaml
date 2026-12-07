@@ -8,20 +8,38 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
-      interval: 5s
+      interval: 1s
       timeout: 5s
       retries: 10
+
+  migrate:
+    build: .
+    entrypoint:
+      - python
+      - -m
+      - flask
+      - --app
+      - src.app:create_app(load_models=False)
+    command: ["db", "upgrade"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      HF_TOKEN: ${HF_TOKEN}
+    volumes:
+      - ./migrations:/app/migrations
+    depends_on:
+      db:
+        condition: service_healthy
       
   web:
     build: .
     environment:
-      - SECRET_KEY=${SECRET_KEY}
-      - DATABASE_URL=${DATABASE_URL}
-      - EXAMPLE_PASSWORD_HASH=${EXAMPLE_PASSWORD_HASH}
-      - HF_TOKEN=${HF_TOKEN}
+      SECRET_KEY: ${SECRET_KEY}
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      HF_TOKEN: ${HF_TOKEN}
     volumes:
       - ./models:/app/models:ro
       - uploads:/app/data/uploads

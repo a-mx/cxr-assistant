@@ -20,10 +20,10 @@ init: migrate-init migrate
 migrate: migrate-create migrate-up
 
 migrate-init:
-	$(FLASK) db init
+	docker compose run --rm migrate db init
 
 migrate-create:
-	$(FLASK) db migrate -m "$(or $(MSG),auto migration)"
+	docker compose run --rm migrate db migrate -m "$(or $(MSG),auto migration)"
 
 migrate-up:
-	$(FLASK) db upgrade
+	docker compose run --rm migrate db upgrade
