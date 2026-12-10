@@ -15,6 +15,8 @@ class Config:
     ARGON2_SALT_LEN=16
     EXAMPLE_PASSWORD_HASH = "$argon2id$v=19$m=65536,t=4,p=4$O6eU0vo/R4jx3puz9n4PoQ$8dVfA6iA4xl1vl6ulw3R7z60nwRdqIDOk6vnZG7qmiE"
 
+    MAX_CONTENT_LENGTH = 100 * 1024 * 1024
+
     ROOT_DIR = Path(__file__).resolve().parents[2]
 
     SRC_DIR = ROOT_DIR.joinpath("src")
