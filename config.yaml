@@ -1,2 +1,3 @@
 generator_model: google/medgemma-1.5-4b-it
+prompt: radiology_report.txt
 top_k: 5

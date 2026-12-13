@@ -1,0 +1,11 @@
+accelerate==1.15.0
+fastapi
+numpy==2.5.3
+Pillow==13.0.0
+python-multipart
+safetensors==0.8.0
+sentencepiece==0.2.3
+torch==2.15.0+cu134
+torchvision==0.29.2+cu134
+transformers==5.19.0
+uvicorn[standard]

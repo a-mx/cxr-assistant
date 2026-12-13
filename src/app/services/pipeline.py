@@ -3,7 +3,9 @@ import time
 from dataclasses import dataclass, field
 from flask import current_app
 from src.app.models.analysis import Analysis
-
+import requests
+from io import BytesIO
+from PIL import Image
 
 @dataclass
 class PipelineResult:
@@ -11,6 +13,37 @@ class PipelineResult:
     retrieved_cases: list[dict] = field(default_factory=list)
     bounding_boxes: list[dict] = field(default_factory=list)
     inference_time_ms: int = 0
+
+def _image_upload(image_path: Path, filename: str) -> tuple[str, bytes, str]:
+    with Image.open(image_path) as image:
+        buffer = BytesIO()
+        image.convert("RGB").save(buffer, format="PNG")
+
+    return filename, buffer.getvalue(), "image/png"
+
+def call_inference_api(
+    image_path: Path,
+    lateral_image_path: Path | None,
+    context: str,
+) -> dict:
+    files = {
+        "frontal": _image_upload(image_path, "frontal.png"),
+    }
+
+    if lateral_image_path is not None:
+        files["lateral"] = _image_upload(lateral_image_path, "lateral.png")
+
+    response = requests.post(
+        f"{current_app.config['INFERENCE_URL'].rstrip('/')}/internal/v1/generate",
+        files=files,
+        data={"context": context},
+        headers={
+            "X-Inference-Token": current_app.config["INFERENCE_API_TOKEN"],
+        },
+        timeout=(10, 300),
+    )
+    response.raise_for_status()
+    return response.json()
 
 def analyze(
     image_path: Path,
@@ -54,19 +87,18 @@ def image_only(
 
     context = "None" 
 
-    generated = registry.generator.generate(
-        image_path,
-        lateral_image=lateral_image_path,
-        retrieved_context=context,
+    generated = call_inference_api(
+        image_path=image_path,
+        lateral_image_path=lateral_image_path,
+        context=context,
     )
 
-    elapsed_ms = int((time.perf_counter() - start) * 1000)
 
     return PipelineResult(
-        report=generated.report,
-        bounding_boxes=generated.bounding_boxes,
+        report=generated["report"],
+        bounding_boxes=generated["bounding_boxes"],
         retrieved_cases=results,
-        inference_time_ms=elapsed_ms,
+        inference_time_ms=int((time.perf_counter() - start) * 1000),
     )
 
 
@@ -109,17 +141,17 @@ def retrieval(
     else:
         context = "No previous analyses for this patient."
 
-    generated = registry.generator.generate(
-        image_path,
-        lateral_image=lateral_image_path,
-        retrieved_context=context,
+    generated = call_inference_api(
+        image_path=image_path,
+        lateral_image_path=lateral_image_path,
+        context=context,
     )
 
-    elapsed_ms = int((time.perf_counter() - start) * 1000)
 
     return PipelineResult(
-        report=generated.report,
-        bounding_boxes=generated.bounding_boxes,
+        report=generated["report"],
+        bounding_boxes=generated["bounding_boxes"],
         retrieved_cases=results,
-        inference_time_ms=elapsed_ms,
+        inference_time_ms=int((time.perf_counter() - start) * 1000),
     )
+

@@ -3,12 +3,12 @@
 {% block content %}
 <h1>Edit result</h1>
 
-<form method="post" novalidate>
+<form class="center-form" method="post" novalidate>
     {{ form.hidden_tag() }}
 
     <p>
         {{ form.content.label }}<br>
-        {{ form.content(rows=4, cols=60) }}<br>
+        {{ form.content(rows=10, cols=50) }}<br>
         {% for error in form.content.errors %}
             <span style="color: red;">[{{ error }}]</span>
         {% endfor %}

@@ -2,7 +2,6 @@ from transformers import AutoProcessor, AutoModelForImageTextToText
 from PIL import Image
 import torch
 from pathlib import Path
-from flask import current_app
 from dataclasses import dataclass
 import json
 import re
@@ -13,8 +12,9 @@ class GenerationResult:
     bounding_boxes: list[dict]
 
 class Generator:
-    def __init__(self, model_path):
+    def __init__(self, model_path, prompt_path):
         self.model_path = str(model_path)
+        self.prompt = Path(prompt_path).read_text(encoding="utf-8")
         self.processor = AutoProcessor.from_pretrained(self.model_path)
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.model = AutoModelForImageTextToText.from_pretrained(
@@ -31,20 +31,9 @@ class Generator:
         retrieved_context="",
         max_new_tokens=3000,
     ):
-        image = Image.open(image).convert("RGB")
-
-        path = current_app.config["PROMPT_PATH"]
-
-        try:
-            with open(path, "r", encoding="utf-8") as file:
-                prompt = file.read()
-        except FileNotFoundError as e:
-            raise FileNotFoundError(f"Prompt file does not exist: {path}") from e
+        image = image.convert("RGB") if isinstance(image, Image.Image) else Image.open(image).convert("RGB")
         
-        if not prompt.strip():
-            raise ValueError(f"Prompt file is empty: {path}")
-        
-        prompt = prompt.replace("{retrieved_context}",retrieved_context or "",)
+        prompt = self.prompt.replace("{retrieved_context}",retrieved_context or "",)
 
         content = [
             {
@@ -58,6 +47,7 @@ class Generator:
         ]
 
         if lateral_image is not None:
+            lateral_image = lateral_image.convert("RGB") if isinstance(lateral_image, Image.Image) else Image.open(lateral_image).convert("RGB")
             content.extend([
                 {
                     "type": "text",
@@ -65,7 +55,7 @@ class Generator:
                 },
                 {
                     "type": "image",
-                    "image": Image.open(lateral_image).convert("RGB"),
+                    "image": lateral_image,
                 },
             ])
 
